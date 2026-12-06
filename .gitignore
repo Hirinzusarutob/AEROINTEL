@@ -1,0 +1,45 @@
+﻿.env
+.env.*
+!.env.example
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+AEROINTEL_*_BACKUP_*/
+
+# Project backups and diagnostic files
+AEROINTEL_BACKUP*/
+AEROINTEL_*_BACKUP*/
+*.before_gemini_backup
+AEROINTEL_DIAGNOSTIC.txt
+
+test_gemini.py
+
+# Exclude all temporary and previous-version backups
+*.bak
+*.bak.*
+*.before_*
+*.before_*
+
+# Temporary backup files
+*.bak
+*.bak.*
+*.before_*
+
+# Dataset and trained model — excluded pending permission verification
+data/raw/gas_turbine_fault_detection.csv
+models/aerointel_model.joblib

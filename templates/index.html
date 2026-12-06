@@ -1,0 +1,1180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="AEROINTEL - Aerospace Engine Health Intelligence Platform">
+    <title>AEROINTEL | Aerospace Engine Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Three.js 3D engine visualization -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-symbol">
+                <i class="fa-solid fa-plane-up"></i>
+            </div>
+            <div>
+                <h2>AERO<span>INTEL</span></h2>
+                <small>ENGINE INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active">
+                <i class="fa-solid fa-grid-2"></i><span>Overview</span>
+            </a>
+            <a href="#monitoring" class="nav-link">
+                <i class="fa-solid fa-gauge-high"></i><span>Engine Monitoring</span>
+            </a>
+            <a href="#engine3d" class="nav-link">
+                <i class="fa-solid fa-cube"></i><span>3D Engine Explorer</span>
+            </a>
+            <a href="#intelligence" class="nav-link">
+                <i class="fa-solid fa-microchip"></i><span>Engine Intelligence</span>
+            </a>
+            <a href="#diagnostics" class="nav-link">
+                <i class="fa-solid fa-stethoscope"></i><span>AI Diagnostics</span>
+            </a>
+            <a href="#analytics" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i><span>Engineering Analytics</span>
+            </a>
+            <a href="#maintenance" class="nav-link">
+                <i class="fa-solid fa-screwdriver-wrench"></i><span>Maintenance</span>
+            </a>
+            <a href="#dataset" class="nav-link">
+                <i class="fa-solid fa-database"></i><span>Dataset Intelligence</span>
+            </a>
+            <a href="#simulation" class="nav-link">
+                <i class="fa-solid fa-flask"></i><span>Simulation Lab</span>
+            </a>
+            <a href="#systemlogs" class="nav-link">
+                <i class="fa-solid fa-terminal"></i><span>System Logs</span>
+            </a>
+            <a href="#reports" class="nav-link">
+                <i class="fa-solid fa-file-lines"></i><span>Reports</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <div class="system-card-heading">
+                    <span class="status-dot"></span>SYSTEM STATUS
+                </div>
+                <strong id="systemStatus">INITIALIZING</strong>
+                <small>Platform services</small>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">AI</div>
+                <div>
+                    <strong>Engineering Console</strong>
+                    <small>Administrator</small>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <strong id="breadcrumbCurrent">Overview</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    <span id="connectionStatus">SYSTEM CHECK</span>
+                </div>
+
+                <div class="topbar-divider"></div>
+
+                <div class="clock-block">
+                    <strong id="liveClock">--:--:--</strong>
+                    <small id="liveDate">INITIALIZING DATE</small>
+                </div>
+
+                <button class="icon-button" id="refreshButton" title="Refresh dashboard">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </button>
+
+                <button class="icon-button" id="notificationButton" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-indicator"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- PAGE INTRO -->
+        <section class="page-intro">
+            <div>
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    AEROSPACE ENGINE HEALTH INTELLIGENCE
+                </div>
+                <h1>Engine Intelligence <span>Command Centre</span></h1>
+                <p>
+                    A unified engineering environment for engine condition analysis,
+                    fault classification, interactive visualization and data-driven diagnostics.
+                </p>
+            </div>
+
+            <div class="intro-actions">
+                <span class="environment-tag">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    ANALYTICS ENVIRONMENT
+                </span>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section class="page-section" id="overview">
+            <div class="section-heading">
+                <div>
+                    <h2>Platform Overview</h2>
+                    <p>Dataset and machine learning intelligence at a glance</p>
+                </div>
+                <span class="section-meta">OVERVIEW / 01</span>
+            </div>
+
+            <div class="kpi-grid">
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-icon blue"><i class="fa-solid fa-database"></i></span>
+                        <span class="kpi-label">DATASET RECORDS</span>
+                    </div>
+                    <div class="kpi-value" id="totalRecords">—</div>
+                    <div class="kpi-foot"><span>Imported observations</span><i class="fa-solid fa-arrow-right"></i></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-icon purple"><i class="fa-solid fa-wave-square"></i></span>
+                        <span class="kpi-label">SENSOR CHANNELS</span>
+                    </div>
+                    <div class="kpi-value" id="sensorCount">—</div>
+                    <div class="kpi-foot"><span>Numerical features</span><i class="fa-solid fa-arrow-right"></i></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                        <span class="kpi-label">FAULT RECORDS</span>
+                    </div>
+                    <div class="kpi-value" id="faultRecords">—</div>
+                    <div class="kpi-foot"><span>Based on dataset labels</span><i class="fa-solid fa-arrow-right"></i></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-icon green"><i class="fa-solid fa-brain"></i></span>
+                        <span class="kpi-label">MODEL STATUS</span>
+                    </div>
+                    <div class="kpi-value kpi-status" id="modelStatus">NOT TRAINED</div>
+                    <div class="kpi-foot"><span>Machine learning readiness</span><i class="fa-solid fa-arrow-right"></i></div>
+                </article>
+            </div>
+
+            <div class="dashboard-grid overview-extra-grid">
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Platform Intelligence Status</h3>
+                            <p>Backend and analytics readiness</p>
+                        </div>
+                        <i class="fa-solid fa-server panel-icon"></i>
+                    </div>
+                    <div class="overview-status-content" id="platformOverview">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-spinner"></i>
+                            <strong>Loading platform status</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Sensor Data Quality</h3>
+                            <p>Dataset-derived quality indicator</p>
+                        </div>
+                        <i class="fa-solid fa-wave-square panel-icon"></i>
+                    </div>
+                    <div id="overviewSensorHealth" class="overview-status-content">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-spinner"></i>
+                            <strong>Loading sensor quality</strong>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- MONITORING -->
+        <section class="page-section" id="monitoring">
+            <div class="section-heading">
+                <div>
+                    <h2>Engine Monitoring</h2>
+                    <p>Sensor data and engine condition overview</p>
+                </div>
+                <span class="section-meta">MONITORING / 02</span>
+            </div>
+
+            <div class="dashboard-grid monitoring-grid">
+                <article class="panel panel-large">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Sensor Distribution</h3>
+                            <p>Numerical feature distribution overview</p>
+                        </div>
+                        <span class="panel-icon"><i class="fa-solid fa-chart-area"></i></span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sensorDistributionChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <span><i class="legend-dot blue-dot"></i> Sensor features</span>
+                        <span class="muted-text">Dataset-derived analysis</span>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Engine Architecture</h3>
+                            <p>Conceptual turbine layout</p>
+                        </div>
+                        <span class="panel-icon"><i class="fa-solid fa-fan"></i></span>
+                    </div>
+
+                    <div class="engine-illustration">
+                        <div class="engine-flow"></div>
+                        <div class="engine-stage">
+                            <div class="engine-part intake"><i class="fa-solid fa-wind"></i></div>
+                            <span>INTAKE</span>
+                        </div>
+                        <div class="engine-stage">
+                            <div class="engine-part compressor"><i class="fa-solid fa-fan"></i></div>
+                            <span>COMPRESSOR</span>
+                        </div>
+                        <div class="engine-stage">
+                            <div class="engine-part combustion"><i class="fa-solid fa-fire"></i></div>
+                            <span>COMBUSTION</span>
+                        </div>
+                        <div class="engine-stage">
+                            <div class="engine-part turbine"><i class="fa-solid fa-gear"></i></div>
+                            <span>TURBINE</span>
+                        </div>
+                        <div class="engine-stage">
+                            <div class="engine-part exhaust"><i class="fa-solid fa-arrow-right"></i></div>
+                            <span>EXHAUST</span>
+                        </div>
+                    </div>
+
+                    <div class="architecture-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Conceptual representation, not a live engine schematic.</span>
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel sensor-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Sensor Feature Intelligence</h3>
+                        <p>Statistical information extracted from the imported dataset</p>
+                    </div>
+                    <span class="data-tag">DATASET ANALYSIS</span>
+                </div>
+                <div class="sensor-grid" id="sensorGrid">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-wave-square"></i>
+                        <strong>Awaiting dataset analysis</strong>
+                        <span>Sensor feature statistics will appear here.</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 3D ENGINE EXPLORER -->
+        <section class="page-section" id="engine3d">
+            <div class="section-heading">
+                <div>
+                    <h2>Interactive 3D Engine Explorer</h2>
+                    <p>Explore turbine stages and their conceptual engineering functions</p>
+                </div>
+                <span class="section-meta">ENGINE EXPLORER / 03</span>
+            </div>
+
+            <div class="engine3d-layout">
+                <article class="panel engine3d-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Gas Turbine Assembly</h3>
+                            <p>Interactive Three.js visualization</p>
+                        </div>
+                        <span class="data-tag">3D VISUALIZATION</span>
+                    </div>
+
+                    <div class="engine3d-toolbar">
+                        <span><i class="fa-solid fa-circle-dot"></i> ENGINE MODEL</span>
+                        <div class="engine3d-controls">
+                            <button type="button" class="secondary-button" id="engine3dReset">
+                                <i class="fa-solid fa-arrows-rotate"></i> Reset View
+                            </button>
+                            <button type="button" class="secondary-button" id="engine3dWireframe">
+                                <i class="fa-solid fa-border-all"></i> Wireframe
+                            </button>
+                            <button type="button" class="secondary-button" id="engine3dExploded">
+                                <i class="fa-solid fa-expand"></i> Exploded View
+                            </button>
+                            <button type="button" class="secondary-button" id="engine3dCutaway">
+                                <i class="fa-solid fa-eye"></i> Cutaway
+                            </button>
+                            <button type="button" class="secondary-button" id="engine3dAnimation">
+                                <i class="fa-solid fa-pause"></i> Pause Animation
+                            </button>
+                            <button type="button" class="secondary-button" id="engine3dAirflow">
+                                <i class="fa-solid fa-wind"></i> Airflow: On
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="engine3dViewer" class="engine3d-viewer">
+                        <div class="engine3d-loading" id="engine3dLoading">
+                            <i class="fa-solid fa-cube"></i>
+                            <span>Initializing 3D engine visualization...</span>
+                        </div>
+                    </div>
+
+                    <div class="engine3d-hint">
+                        <i class="fa-solid fa-computer-mouse"></i>
+                        Drag to rotate · Scroll to zoom · Select a component to inspect
+                    </div>
+                </article>
+
+                <article class="panel component-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Component Inspector</h3>
+                            <p>Selected engine assembly</p>
+                        </div>
+                        <i class="fa-solid fa-microscope panel-icon"></i>
+                    </div>
+
+                    <div id="engineComponentInfo" class="component-info">
+                        <div class="component-placeholder">
+                            <i class="fa-solid fa-cube"></i>
+                            <h3>Select a component</h3>
+                            <p>Choose an engine stage from the 3D model to inspect its conceptual function.</p>
+                        </div>
+                    </div>
+
+                    <div class="component-selector">
+                        <label for="engineComponentSelect">SELECT COMPONENT</label>
+                        <select id="engineComponentSelect">
+                            <option value="">Choose component</option>
+                            <option value="intake">Air Intake</option>
+                            <option value="compressor">Compressor</option>
+                            <option value="combustion">Combustion Chamber</option>
+                            <option value="turbine">Turbine</option>
+                            <option value="exhaust">Exhaust</option>
+                        </select>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- XF9 PHOTOGRAPHIC INSPECTION VIEWER -->
+        <section class="page-section" id="enginePhotoInspection">
+            <div class="section-heading">
+                <div>
+                    <h2>XF9 Photographic Inspection</h2>
+                    <p>Reference photographs of the IHI XF9-1 cutaway display model</p>
+                </div>
+            </div>
+
+            <article class="panel xf9-photo-panel">
+                <div class="xf9-photo-toolbar">
+                    <div class="xf9-photo-view-buttons">
+                        <button type="button" class="btn btn-secondary" id="xf9LeftView">
+                            Left-side view
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="xf9RightView">
+                            Right-side view
+                        </button>
+                    </div>
+
+                    <div class="xf9-photo-zoom-buttons">
+                        <button type="button" class="btn btn-secondary" id="xf9ZoomOut" aria-label="Zoom out">−</button>
+                        <button type="button" class="btn btn-secondary" id="xf9ZoomReset">Reset</button>
+                        <button type="button" class="btn btn-secondary" id="xf9ZoomIn" aria-label="Zoom in">+</button>
+                    </div>
+                </div>
+
+                <div class="xf9-photo-stage" id="xf9PhotoStage">
+                    <img
+                        id="xf9PhotoImage"
+                        src="/static/images/engine-xf9/xf9-full-left.jpg"
+                        alt="IHI XF9-1 prototype turbofan cutaway display model, left-side view"
+                        draggable="false"
+                    >
+                </div>
+
+                <div class="xf9-photo-caption">
+                    <span id="xf9PhotoViewLabel">LEFT-SIDE REFERENCE VIEW</span>
+                    <span>Drag to pan · Use controls to zoom</span>
+                </div>
+
+                <p class="xf9-photo-disclaimer">
+                    Reference photographs of a public exhibition cutaway model.
+                    This is a two-view image inspection tool, not a continuous 360° scan,
+                    live engine feed, or certified technical inspection.
+                </p>
+
+                <p class="xf9-photo-credit">
+                    Image source: Wikimedia Commons. See the XF9-1 exhibition photographs
+                    and their individual file pages for photographer attribution and
+                    applicable Creative Commons licensing.
+                    <a href="https://commons.wikimedia.org/wiki/Category:IHI_XF9"
+                       target="_blank" rel="noopener noreferrer">View source collection</a>.
+                </p>
+            </article>
+        </section>
+        <!-- ENGINE INTELLIGENCE -->
+        <section class="page-section" id="intelligence">
+            <div class="section-heading">
+                <div>
+                    <h2>Engine Intelligence</h2>
+                    <p>Data-driven understanding of engine behaviour</p>
+                </div>
+                <span class="section-meta">INTELLIGENCE / 04</span>
+            </div>
+
+            <div class="dashboard-grid">
+                <article class="panel">
+                    <div class="panel-header">
+                        <div><h3>Dataset Intelligence</h3><p>Source and structure information</p></div>
+                        <i class="fa-solid fa-file-csv panel-icon"></i>
+                    </div>
+                    <div class="info-list">
+                        <div class="info-row"><span>Dataset name</span><strong id="datasetName">—</strong></div>
+                        <div class="info-row"><span>Dataset records</span><strong id="datasetRows">—</strong></div>
+                        <div class="info-row"><span>Dataset columns</span><strong id="datasetColumns">—</strong></div>
+                        <div class="info-row"><span>Target variable</span><strong id="targetVariable">—</strong></div>
+                        <div class="info-row"><span>Missing values</span><strong id="missingValues">—</strong></div>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div><h3>Model Intelligence</h3><p>Machine learning pipeline status</p></div>
+                        <i class="fa-solid fa-brain panel-icon"></i>
+                    </div>
+
+                    <div class="model-status-box">
+                        <div class="model-status-symbol"><i class="fa-solid fa-microchip"></i></div>
+                        <div>
+                            <strong id="modelPipelineStatus">MODEL NOT TRAINED</strong>
+                            <p id="modelPipelineDescription">Train a model after inspecting the dataset schema.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-list compact-list">
+                        <div class="info-row"><span>Algorithm</span><strong id="modelAlgorithm">—</strong></div>
+                        <div class="info-row"><span>Training samples</span><strong id="trainingSamples">—</strong></div>
+                        <div class="info-row"><span>Test samples</span><strong id="testingSamples">—</strong></div>
+                        <div class="info-row"><span>Model accuracy</span><strong id="modelAccuracy">—</strong></div>
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel model-training-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Model Training Console</h3>
+                        <p>Train a Random Forest classifier using the loaded dataset</p>
+                    </div>
+                    <span class="data-tag">SCIKIT-LEARN</span>
+                </div>
+
+                <div class="training-controls">
+                    <div>
+                        <label for="trainingTarget">TARGET VARIABLE</label>
+                        <select id="trainingTarget">
+                            <option value="">Automatically detect target</option>
+                        </select>
+                    </div>
+                    <button type="button" class="primary-button" id="trainModelButton">
+                        <i class="fa-solid fa-brain"></i> Train Machine Learning Model
+                    </button>
+                </div>
+                <div id="trainingStatus" class="training-status" aria-live="polite">
+                    Model training has not been started.
+                </div>
+            </article>
+        </section>
+
+        <!-- AI DIAGNOSTICS -->
+        <section class="page-section" id="diagnostics">
+            <div class="section-heading">
+                <div>
+                    <h2>AI Engine Diagnostics</h2>
+                    <p>Evaluate engine condition using trained machine learning models</p>
+                </div>
+                <span class="section-meta">DIAGNOSTICS / 05</span>
+            </div>
+
+            <div class="diagnostic-layout">
+                <article class="panel diagnostic-form-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Diagnostic Input Console</h3>
+                            <p>Enter measurements matching the trained model's features</p>
+                        </div>
+                        <span class="data-tag">MODEL INPUT</span>
+                    </div>
+
+                    <div class="diagnostic-notice">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Input fields are generated from the actual dataset schema. No measurement units are assumed.</span>
+                    </div>
+
+                    <form id="diagnosticForm">
+                        <div class="sensor-input-grid" id="diagnosticInputs">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-sliders"></i>
+                                <strong>Diagnostic interface awaiting configuration</strong>
+                                <span>Feature inputs will be generated after dataset inspection.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="secondary-button">
+                                <i class="fa-solid fa-rotate-left"></i> Reset Inputs
+                            </button>
+                            <button type="submit" class="primary-button" id="predictButton">
+                                <i class="fa-solid fa-brain"></i> Run AI Diagnosis
+                            </button>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="panel result-panel">
+                    <div class="panel-header">
+                        <div><h3>Diagnostic Result</h3><p>Model prediction output</p></div>
+                        <span class="result-indicator"><span class="status-dot"></span> READY</span>
+                    </div>
+                    <div class="result-content" id="predictionResult">
+                        <div class="result-placeholder">
+                            <div class="result-placeholder-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h3>Awaiting Analysis</h3>
+                            <p>Submit valid engine measurements to display the trained model's classification result.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel diagnostic-history-panel">
+                <div class="panel-header">
+                    <div><h3>Diagnostic History</h3><p>Previously generated model predictions</p></div>
+                    <span class="data-tag">RECENT PREDICTIONS</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="engineering-table">
+                        <thead>
+                            <tr><th>TIME</th><th>PREDICTION</th><th>CONFIDENCE</th><th>STATUS</th></tr>
+                        </thead>
+                        <tbody id="diagnosticHistoryBody">
+                            <tr><td colspan="4" class="table-empty">No diagnostic predictions available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="page-section" id="analytics">
+            <div class="section-heading">
+                <div>
+                    <h2>Engineering Analytics</h2>
+                    <p>Model evaluation, classification patterns and feature analysis</p>
+                </div>
+                <span class="section-meta">ANALYTICS / 06</span>
+            </div>
+
+            <div class="analytics-grid">
+                <article class="panel">
+                    <div class="panel-header">
+                        <div><h3>Feature Importance</h3><p>Relative contribution of model features</p></div>
+                    </div>
+                    <div class="chart-container chart-medium"><canvas id="featureImportanceChart"></canvas></div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div><h3>Class Distribution</h3><p>Distribution of target classes</p></div>
+                    </div>
+                    <div class="chart-container chart-medium"><canvas id="classDistributionChart"></canvas></div>
+                </article>
+            </div>
+
+            <div class="analytics-grid">
+                <article class="panel">
+                    <div class="panel-header">
+                        <div><h3>Sensor Trends</h3><p>Recent dataset rows in source order</p></div>
+                        <span class="data-tag">DATASET TREND</span>
+                    </div>
+                    <div class="chart-container chart-medium"><canvas id="sensorTrendsChart"></canvas></div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div><h3>Sensor Health Profile</h3><p>Descriptive data quality by sensor</p></div>
+                    </div>
+                    <div id="sensorHealthAnalytics" class="analytics-detail-list">
+                        <div class="empty-state"><i class="fa-solid fa-wave-square"></i><strong>Awaiting sensor analysis</strong></div>
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div><h3>Statistical Anomaly Detection</h3><p>Rows flagged using per-sensor IQR screening</p></div>
+                    <span class="data-tag">STATISTICAL SCREENING</span>
+                </div>
+                <div id="anomalySummary" class="anomaly-summary">
+                    <div class="empty-state"><i class="fa-solid fa-magnifying-glass-chart"></i><strong>Awaiting anomaly analysis</strong></div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="engineering-table">
+                        <thead><tr><th>ROW</th><th>FLAGGED SENSOR COUNT</th><th>FLAGGED SENSORS</th><th>RECORDED LABEL</th></tr></thead>
+                        <tbody id="anomalyTableBody">
+                            <tr><td colspan="4" class="table-empty">Anomaly records will appear here.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div><h3>Sensor Correlation Analysis</h3><p>Strongest pairwise relationships in the dataset</p></div>
+                    <span class="data-tag">CORRELATION</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="engineering-table">
+                        <thead><tr><th>SENSOR A</th><th>SENSOR B</th><th>CORRELATION</th><th>STRENGTH</th></tr></thead>
+                        <tbody id="correlationTableBody">
+                            <tr><td colspan="4" class="table-empty">Correlation analysis will appear here.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div><h3>Model Performance Evaluation</h3><p>Evaluation metrics from held-out test data</p></div>
+                    <span class="data-tag">MODEL EVALUATION</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="engineering-table">
+                        <thead><tr><th>MODEL</th><th>ACCURACY</th><th>PRECISION</th><th>RECALL</th><th>F1 SCORE</th><th>STATUS</th></tr></thead>
+                        <tbody id="modelComparisonTable">
+                            <tr><td colspan="6" class="table-empty">Model evaluation data not available yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel confusion-panel">
+                <div class="panel-header">
+                    <div><h3>Confusion Matrix</h3><p>Actual versus predicted class evaluation</p></div>
+                </div>
+                <div id="confusionMatrix" class="confusion-matrix">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-table-cells"></i>
+                        <strong>Awaiting model evaluation</strong>
+                        <span>Confusion matrix will appear after model training.</span>
+                    </div>
+                </div>
+            </article>
+
+            <div class="analytics-disclaimer">
+                <i class="fa-solid fa-circle-info"></i>
+                Statistical anomalies and sensor quality scores are dataset-analysis indicators, not confirmed engine faults or certified safety assessments.
+            </div>
+        </section>
+
+        <!-- MAINTENANCE -->
+        <section class="page-section" id="maintenance">
+            <div class="section-heading">
+                <div>
+                    <h2>Predictive Maintenance</h2>
+                    <p>Maintenance intelligence and engineering records</p>
+                </div>
+                <span class="section-meta">MAINTENANCE / 07</span>
+            </div>
+
+            <div class="dashboard-grid maintenance-overview-grid">
+                <article class="panel">
+                    <div class="panel-header">
+                        <div><h3>Maintenance Recommendations</h3><p>Data-review suggestions generated by backend analysis</p></div>
+                        <i class="fa-solid fa-list-check panel-icon"></i>
+                    </div>
+                    <div id="maintenanceRecommendations" class="maintenance-recommendations">
+                        <div class="empty-state"><i class="fa-solid fa-spinner"></i><strong>Loading recommendations</strong></div>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div><h3>Maintenance Summary</h3><p>Recorded maintenance activities</p></div>
+                        <i class="fa-solid fa-screwdriver-wrench panel-icon"></i>
+                    </div>
+                    <div id="maintenanceSummary" class="maintenance-summary">
+                        <div class="empty-state"><i class="fa-solid fa-spinner"></i><strong>Loading maintenance records</strong></div>
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div><h3>Create Maintenance Record</h3><p>Record an engineering review or maintenance activity</p></div>
+                    <span class="data-tag">RECORD MANAGEMENT</span>
+                </div>
+
+                <form id="maintenanceForm" class="maintenance-form">
+                    <div class="maintenance-form-grid">
+                        <div class="form-field">
+                            <label for="maintenanceTitle">RECORD TITLE</label>
+                            <input type="text" id="maintenanceTitle" name="title" placeholder="Enter maintenance title" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="maintenanceComponent">COMPONENT / AREA</label>
+                            <input type="text" id="maintenanceComponent" name="component" placeholder="e.g. Compressor" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="maintenancePriority">PRIORITY</label>
+                            <select id="maintenancePriority" name="priority">
+                                <option value="LOW">Low</option>
+                                <option value="MEDIUM" selected>Medium</option>
+                                <option value="HIGH">High</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="maintenanceStatus">STATUS</label>
+                            <select id="maintenanceStatus" name="status">
+                                <option value="OPEN">Open</option>
+                                <option value="IN_PROGRESS">In progress</option>
+                                <option value="COMPLETED">Completed</option>
+                            </select>
+                        </div>
+                        <div class="form-field maintenance-full-width">
+                            <label for="maintenanceDescription">DESCRIPTION / NOTES</label>
+                            <textarea id="maintenanceDescription" name="description" rows="3" placeholder="Describe the activity or engineering review..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-button" id="saveMaintenanceButton">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Maintenance Record
+                    </button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div><h3>Maintenance History</h3><p>Previously saved maintenance records</p></div>
+                    <span class="data-tag">ACTIVITY HISTORY</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="engineering-table">
+                        <thead><tr><th>DATE</th><th>TITLE</th><th>COMPONENT</th><th>PRIORITY</th><th>STATUS</th><th>ACTION</th></tr></thead>
+                        <tbody id="maintenanceHistoryBody">
+                            <tr><td colspan="6" class="table-empty">No maintenance records available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <div class="analytics-disclaimer">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Maintenance recommendations are data-review suggestions, not approved repair instructions. RUL estimation requires suitable time-series or degradation data.
+            </div>
+        </section>
+
+        <!-- DATASET -->
+        <section class="page-section" id="dataset">
+            <div class="section-heading">
+                <div>
+                    <h2>Dataset Intelligence</h2>
+                    <p>Inspect imported records, feature structure and data quality</p>
+                </div>
+                <span class="section-meta">DATASET / 08</span>
+            </div>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div><h3>Dataset Preview</h3><p>Sample records from the source CSV file</p></div>
+                    <span class="data-tag">SOURCE DATA</span>
+                </div>
+
+                <div class="dataset-file-info">
+                    <div class="file-icon"><i class="fa-solid fa-file-csv"></i></div>
+                    <div>
+                        <strong id="datasetFileName">gas_turbine_fault_detection.csv</strong>
+                        <small>CSV dataset · Local project data</small>
+                    </div>
+                    <span class="file-status"><i class="fa-solid fa-circle-check"></i> CONFIGURED</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="engineering-table dataset-table">
+                        <thead id="datasetPreviewHead"><tr><th>DATASET PREVIEW</th></tr></thead>
+                        <tbody id="datasetPreviewBody">
+                            <tr><td class="table-empty">Dataset preview will appear after backend integration.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div><h3>Data Quality Assessment</h3><p>Missing values and dataset validation information</p></div>
+                </div>
+                <div id="dataQualityContent" class="quality-grid">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <strong>Awaiting data validation</strong>
+                        <span>Quality indicators will be populated from the backend.</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div><h3>Dataset Schema Profile</h3><p>Column roles, data types and statistical ranges</p></div>
+                    <span class="data-tag">SCHEMA INSPECTION</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="engineering-table">
+                        <thead><tr><th>FIELD</th><th>DATA TYPE</th><th>ROLE</th><th>MISSING</th><th>UNIQUE</th><th>RANGE / MEAN</th></tr></thead>
+                        <tbody id="datasetProfileBody">
+                            <tr><td colspan="6" class="table-empty">Dataset profile will appear here.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- SIMULATION LAB -->
+        <section class="page-section" id="simulation">
+            <div class="section-heading">
+                <div>
+                    <h2>Engine Simulation Lab</h2>
+                    <p>Explore sample generation using the existing dataset distribution</p>
+                </div>
+                <span class="section-meta">SIMULATION / 09</span>
+            </div>
+
+            <article class="panel simulation-panel">
+                <div class="panel-header">
+                    <div><h3>Dataset-Based Sample Generator</h3><p>Generate a synthetic sample using dataset statistics</p></div>
+                    <span class="data-tag">SYNTHETIC DATA</span>
+                </div>
+
+                <div class="simulation-warning">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>This is a software simulation. Generated measurements are synthetic and are not live aircraft engine sensor readings.</span>
+                </div>
+
+                <div class="simulation-controls">
+                    <div class="simulation-state" id="simulationStatus">
+                        <span class="status-dot warning-dot"></span>
+                        <strong>SIMULATION NOT STARTED</strong>
+                    </div>
+                    <button type="button" class="primary-button" id="generateSimulationSample">
+                        <i class="fa-solid fa-flask"></i> Generate Sample
+                    </button>
+                </div>
+
+                <div class="simulation-metrics" id="simulationMetrics">
+                    <div class="simulation-metric"><span>GENERATED SAMPLES</span><strong id="simulationSampleCount">0</strong></div>
+                    <div class="simulation-metric"><span>LAST GENERATED</span><strong id="simulationLastGenerated">—</strong></div>
+                </div>
+
+                <div id="simulationSampleOutput" class="simulation-output">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <strong>No sample generated</strong>
+                        <span>Generate a synthetic dataset-based sample to inspect its measurements.</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- SYSTEM LOGS -->
+        <section class="page-section" id="systemlogs">
+            <div class="section-heading">
+                <div>
+                    <h2>System Event Logs</h2>
+                    <p>Platform events and operational activity</p>
+                </div>
+                <span class="section-meta">SYSTEM LOGS / 10</span>
+            </div>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div><h3>Event Log Console</h3><p>Recent backend events and system messages</p></div>
+                    <div class="log-actions">
+                        <button type="button" class="secondary-button" id="refreshLogsButton">
+                            <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                        </button>
+                        <button type="button" class="secondary-button" id="clearLogsButton">
+                            <i class="fa-solid fa-trash"></i> Clear Logs
+                        </button>
+                    </div>
+                </div>
+
+                <div id="systemLogSummary" class="log-summary">
+                    <span>Waiting for system events...</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="engineering-table">
+                        <thead><tr><th>TIMESTAMP</th><th>LEVEL</th><th>CATEGORY</th><th>MESSAGE</th></tr></thead>
+                        <tbody id="systemLogsBody">
+                            <tr><td colspan="4" class="table-empty">No event logs available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page-section" id="reports">
+            <div class="section-heading">
+                <div>
+                    <h2>Engineering Reports</h2>
+                    <p>Export available analysis and model evaluation results</p>
+                </div>
+                <span class="section-meta">REPORTS / 11</span>
+            </div>
+
+            <div class="reports-grid">
+                <article class="report-card">
+                    <div class="report-icon blue"><i class="fa-solid fa-file-csv"></i></div>
+                    <h3>Dataset Report</h3>
+                    <p>Dataset structure, feature information and data quality.</p>
+                    <button class="secondary-button report-button" id="exportDataset">
+                        <i class="fa-solid fa-download"></i> Export Dataset
+                    </button>
+                </article>
+
+                <article class="report-card">
+                    <div class="report-icon purple"><i class="fa-solid fa-brain"></i></div>
+                    <h3>Model Report</h3>
+                    <p>Model metrics, training details and classification results.</p>
+                    <button class="secondary-button report-button" id="exportModel">
+                        <i class="fa-solid fa-download"></i> Export Model
+                    </button>
+                </article>
+
+                <article class="report-card">
+                    <div class="report-icon orange"><i class="fa-solid fa-stethoscope"></i></div>
+                    <h3>Diagnostic Report</h3>
+                    <p>Available engine diagnostic predictions and outputs.</p>
+                    <button class="secondary-button report-button" id="exportDiagnostics">
+                        <i class="fa-solid fa-download"></i> Export Diagnostics
+                    </button>
+                </article>
+            </div>
+
+            <article class="panel advanced-report-panel">
+                <div class="panel-header">
+                    <div><h3>Advanced Engineering Report</h3><p>Combined platform intelligence and analysis report</p></div>
+                    <span class="data-tag">ADVANCED REPORT</span>
+                </div>
+                <p class="muted-text">Generate an export containing the available dataset, analytics, model and maintenance information.</p>
+                <button type="button" class="primary-button" id="exportAdvancedReport">
+                    <i class="fa-solid fa-file-export"></i> Export Advanced Report
+                </button>
+            </article>
+        </section>
+
+
+        <!-- AEROINTEL AI ASSISTANT -->
+        <section class="page-section" id="aeroAssistantSection">
+            <div class="section-heading">
+                <div>
+                    <h2>AI Command Intelligence</h2>
+                    <p>Interact with the AEROINTEL aerospace engine intelligence assistant</p>
+                </div>
+                <span class="section-meta">AI SYSTEM / GEMINI</span>
+            </div>
+
+            <article class="aero-ai-assistant" id="aeroAssistant">
+
+                <header class="aero-ai-header">
+                    <div class="aero-ai-brand">
+                        <div class="aero-ai-orb">
+                            <div class="orb-core"></div>
+                            <div class="orb-ring"></div>
+                        </div>
+                        <div>
+                            <h2>AEROINTEL AI</h2>
+                            <p>ENGINE HEALTH INTELLIGENCE</p>
+                        </div>
+                    </div>
+
+                    <div class="ai-connection">
+                        <span id="aiStatusDot"></span>
+                        <span id="aiConnectionStatus">SYSTEM READY</span>
+                    </div>
+                </header>
+
+                <div class="aero-ai-body">
+
+                    <!-- HOLOGRAPHIC VISUAL -->
+                    <div class="aero-ai-visual">
+                        <div class="ai-visual-grid"></div>
+
+                        <div class="ai-hologram">
+                            <div class="ai-hologram-core"></div>
+                            <div class="ai-waveform" id="aiWaveform">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+
+                        <div id="aiVoiceStatus">AI SYSTEM STANDBY</div>
+
+                        <div class="ai-voice-controls">
+                            <button type="button" id="aiVoiceStart">
+                                <i class="fa-solid fa-microphone"></i>
+                                Start Voice
+                            </button>
+
+                            <button type="button" id="aiVoiceMute">
+                                <i class="fa-solid fa-volume-high"></i>
+                                Mute
+                            </button>
+
+                            <button type="button" id="aiVoiceStop">
+                                <i class="fa-solid fa-phone-slash"></i>
+                                Disconnect
+                            </button>
+                        </div>
+
+                        <p class="ai-transcript" id="aiTranscript">
+                            Voice transcription will appear here.
+                        </p>
+                    </div>
+
+                    <!-- AI TEXT CHAT -->
+                    <div class="aero-ai-chat">
+                        <div class="ai-chat-heading">
+                            <i class="fa-solid fa-satellite-dish"></i>
+                            &nbsp; INTELLIGENCE COMMUNICATION CHANNEL
+                        </div>
+
+                        <div class="ai-chat-messages" id="aiChatMessages"
+                             aria-live="polite">
+                            <div class="ai-message">
+                                <div class="ai-message-avatar">AI</div>
+                                <div class="ai-message-content">
+                                    <strong>AEROINTEL AI</strong>
+                                    <p>
+                                        AEROINTEL intelligence systems are ready.
+                                        Ask me about engine health, sensor readings,
+                                        diagnostic predictions, anomalies or
+                                        maintenance recommendations.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-chat-input-row">
+                            <textarea
+                                id="aiChatInput"
+                                rows="2"
+                                placeholder="Ask AEROINTEL about engine health..."
+                                aria-label="Message AEROINTEL AI"
+                            ></textarea>
+
+                            <button type="button" id="aiSendButton">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Send
+                            </button>
+                        </div>
+
+                        <p class="ai-chat-disclaimer">
+                            AI-generated analysis is informational and is not
+                            a substitute for approved aircraft maintenance
+                            procedures or qualified engineering personnel.
+                        </p>
+                    </div>
+
+                </div>
+            </article>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <div>
+                <strong>AEROINTEL</strong>
+                <span> Aerospace Engine Health Intelligence Platform</span>
+            </div>
+            <div class="footer-right">
+                <span>ENGINEERING ANALYTICS ENVIRONMENT</span>
+                <span id="footerVersion">VERSION 2.0.0</span>
+            </div>
+        </footer>
+
+    </main>
+</div>
+
+<!-- AEROINTEL FLOATING ASSISTANT SHORTCUT -->
+<button type="button" id="aeroAssistantLauncher"
+        aria-label="Open AEROINTEL AI assistant"
+        title="Open AEROINTEL AI assistant">
+    <i class="fa-solid fa-satellite-dish"></i>
+    <span>AI ASSISTANT</span>
+</button>
+
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- Application JavaScript -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
